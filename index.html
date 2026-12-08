@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBY E-Book Builder</title>
-<meta name="description" content="Free Built By You Academy tool: write and export a printable PDF e-book or an Amazon Kindle EPUB. Runs in your browser.">
+<title>E-Book Builder</title>
+<script src="gate.js"></script>
+<meta name="claude:search" content="A browser tool for writing an e-book chapter by chapter and exporting it as a sellable PDF or an Amazon Kindle EPUB. It gives copy-and-paste AI prompts, a formatting editor with live preview, and a cover maker. Six numbered steps on a navy and gold layout.">
+<meta name="description" content="Write and export a printable PDF e-book or an Amazon Kindle EPUB. Runs in your browser.">
 <style>
 @font-face{font-family:Poppins;src:url(Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(Poppins-Bold.ttf)}
@@ -107,7 +109,7 @@ ol.howto li{margin-bottom:6px}
 </head>
 <body>
 <div class="top"><div class="in">
-  <div class="logo"><span class="mark">BBY</span> E-Book Builder</div>
+  <div class="logo"><span class="mark">EB</span> E-Book Builder</div>
   <div class="sp"></div>
   <span class="save" id="saveState"></span>
   <button class="btn sm ghost" style="color:#fff;border-color:#3a4566" id="homeBtn">My projects</button>
@@ -117,7 +119,7 @@ ol.howto li{margin-bottom:6px}
 <div class="wrap" id="home">
   <div class="hero">
     <h1>Write your e-book, then export it <span class="gold">ready to sell or publish</span>.</h1>
-    <p>A free Built By You Academy tool. Plan with your own ChatGPT or Claude account, write chapter by chapter, and export a professional file. Everything runs in your browser. Your book is saved on this device and never uploaded.</p>
+    <p>Plan with your own ChatGPT or Claude account, write chapter by chapter, and export a professional file. Everything runs in your browser. Your book is saved on this device and never uploaded.</p>
   </div>
 
   <div class="opts">
@@ -345,7 +347,7 @@ ol.howto li{margin-bottom:6px}
       <ol class="howto">
         <li>Open the PDF and click every link in the table of contents and in your chapters.</li>
         <li>Print one or two pages to check the margins and text size.</li>
-        <li>Upload it as the digital product in your Stan or Beacons store (BBY Course 04), or as an Etsy digital download.</li>
+        <li>Upload it as the digital product in your Stan or Beacons store, or as an Etsy digital download.</li>
         <li>Use the cover image (step 5) as your product picture.</li>
       </ol>
       <p class="small">This PDF is made for digital downloads. It is not a KDP paperback interior, which needs a trim size, gutter margins and a separate wraparound cover.</p>
@@ -358,7 +360,7 @@ ol.howto li{margin-bottom:6px}
   </div>
 </div>
 
-<footer>Built By You Academy · BBY E-Book Builder · Free for BBY members · Your work stays on your device. Fonts: Poppins and Lora (SIL Open Font License). PDF engine: pdf-lib (MIT).</footer>
+<footer>E-Book Builder · Your work stays on your device. Fonts: Poppins and Lora (SIL Open Font License). PDF engine: pdf-lib (MIT).</footer>
 <div class="toast" id="toast"></div>
 <script src="pdf-lib.min.js"></script>
 <script src="fontkit.umd.min.js"></script>

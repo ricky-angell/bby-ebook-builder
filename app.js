@@ -1,4 +1,4 @@
-/* BBY E-Book Builder — Built By You Academy. Runs fully in the browser. */
+/* E-Book Builder. Runs fully in the browser. */
 (function () {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -330,8 +330,12 @@ function setCoverMode() { $('#cDesign').classList.toggle('hide', P.cover.mode !=
 const canvasBytes = (cv, type, q) => new Promise(res => cv.toBlob(b => b.arrayBuffer().then(a => res(new Uint8Array(a))), type, q));
 function download(bytes, name, type) {
   const blob = bytes instanceof Blob ? bytes : new Blob([bytes], { type });
-  const url = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  const url = URL.createObjectURL(blob);
+  const viaHost = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  viaHost.then(dl => {
+    if (dl) return dl.save({ filename: name, data: blob }).catch(e => { if (e && e.code !== 'declined') toast('Could not save ' + name + '. Try again.'); });
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  });
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   return url;
 }
@@ -550,7 +554,7 @@ async function buildPdf(Pj) {
     else dict.Dest = [pages[L.destPi].page.ref, 'XYZ', null, null, null];
     page.node.addAnnot(doc.context.register(doc.context.obj(dict)));
   }
-  doc.setTitle(Pj.title || 'E-book', { showInWindowTitleBar: true }); doc.setAuthor(Pj.author || ''); doc.setSubject(Pj.subtitle || Pj.topic || ''); doc.setKeywords((Pj.keywords || '').split(',').map(s => s.trim()).filter(Boolean)); doc.setCreator('BBY E-Book Builder (Built By You Academy)'); doc.setProducer('BBY E-Book Builder'); doc.setLanguage(Pj.lang || 'en');
+  doc.setTitle(Pj.title || 'E-book', { showInWindowTitleBar: true }); doc.setAuthor(Pj.author || ''); doc.setSubject(Pj.subtitle || Pj.topic || ''); doc.setKeywords((Pj.keywords || '').split(',').map(s => s.trim()).filter(Boolean)); doc.setCreator('E-Book Builder'); doc.setProducer('E-Book Builder'); doc.setLanguage(Pj.lang || 'en');
   const bytes = await doc.save();
   return { bytes, pages: pages.length, links: links.filter(l => l.url).length, toc: links.filter(l => l.destPi != null).length };
 }
@@ -621,18 +625,18 @@ async function buildEpub(Pj) {
 function sampleProject() {
   const p = newProject('pdf');
   Object.assign(p, {
-    title: 'The 15-Minute Evening Reset', subtitle: 'A simple plan for calmer mornings', author: 'Sample Author', brand: 'BBY Sample Press',
+    title: 'The 15-Minute Evening Reset', subtitle: 'A simple plan for calmer mornings', author: 'Sample Author', brand: 'Sample Press',
     topic: 'A 15-minute evening routine that makes the next morning easier', audience: 'busy working parents who feel rushed every morning',
     description: 'Mornings feel rushed because the work starts too late. This short, practical guide shows busy parents how to use 15 minutes each evening to prepare for a calmer morning.\n\nInside you will learn:\n- how to spot your three biggest morning time-wasters\n- a simple 15-minute evening checklist\n- how to get kids to help without arguments',
     keywords: 'evening routine, morning routine for parents, family organization',
     dedication: 'For every parent who has searched for car keys at 7:58 a.m.',
-    intro: 'Most rushed mornings are decided the night before. This book gives you one small habit: a **15-minute evening reset**.\n\nRead one chapter a day and try the action steps. *This is a sample book made with the BBY E-Book Builder.*',
+    intro: 'Most rushed mornings are decided the night before. This book gives you one small habit: a **15-minute evening reset**.\n\nRead one chapter a day and try the action steps. *This is a sample book made with the E-Book Builder.*',
     conclusion: 'You do not need a perfect routine. You need a **repeatable** one. Start tonight with the checklist in Chapter 2.',
     about: 'Sample Author is a placeholder name used to show how this page looks. Replace this with your real bio.',
-    cta: 'Want more tools like this? Visit [Built By You Academy](https://www.skool.com/built-by-you-academy-3341).',
+    cta: 'Want the printable checklist? Visit [yourwebsite.com](https://example.com).',
     disclaimer: 'This book is for educational purposes only.',
     chapters: [
-      { id: uid(), title: 'Why Evenings Decide Your Mornings', body: '## The real problem\nMost morning stress comes from **decisions** made too late: what to wear, what to eat, where things are.\n\n> A calm morning starts the night before.\n\n### Common time-wasters\n- looking for keys, shoes or bags\n- deciding what to make for breakfast\n- signing forms at the door\n\nRead more about planning at [Built By You Academy](https://www.skool.com/built-by-you-academy-3341).' },
+      { id: uid(), title: 'Why Evenings Decide Your Mornings', body: '## The real problem\nMost morning stress comes from **decisions** made too late: what to wear, what to eat, where things are.\n\n> A calm morning starts the night before.\n\n### Common time-wasters\n- looking for keys, shoes or bags\n- deciding what to make for breakfast\n- signing forms at the door' },
       { id: uid(), title: 'The 15-Minute Reset Checklist', body: '## Your checklist\n1. Clear the kitchen counter (3 minutes)\n2. Lay out clothes for everyone (4 minutes)\n3. Pack bags and put them by the door (4 minutes)\n4. Check tomorrow\'s calendar (2 minutes)\n5. Set out breakfast items (2 minutes)\n\n---\n\n## Action steps\n- Set a phone reminder for the same time every evening.\n- Try the checklist for 7 nights before changing it.' }
     ]
   });
@@ -696,7 +700,7 @@ document.addEventListener('click', async e => {
           log('Done! EPUB with ' + r.chapters + ' sections and ' + r.images + ' picture(s), ' + Math.round(r.blob.size / 1024) + ' KB. Check your Downloads folder, then follow the KDP steps below.'); window.__lastEpub = r;
         }
         toast('Export finished. Check your downloads.');
-      } catch (err) { console.error(err); log('Something went wrong: ' + (err && err.message || err) + '\nTry again, or back up your project and ask in the BBY community.'); }
+      } catch (err) { console.error(err); log('Something went wrong: ' + (err && err.message || err) + '\nTry again, or back up your project and start from the backup.'); }
       t.disabled = false;
     }
   } catch (err) { console.error(err); toast('Error: ' + (err.message || err)); }
