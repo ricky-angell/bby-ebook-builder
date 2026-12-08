@@ -37,7 +37,7 @@
       '<p>Your code is in the welcome PDF you got after buying. You only need to enter it once on this computer.</p>' +
       '<input id="gateCode" placeholder="BOOK-XXXX-XXXX" aria-label="Access code" maxlength="20">' +
       '<button type="submit">Unlock</button><div class="msg" id="gateMsg" role="alert"></div>' +
-      '<small>Lost your code? Check the email from your purchase.</small></form>';
+      '<small>Lost your code? It's in your welcome PDF from your purchase.</small></form>';
     document.body.appendChild(g);
     var input = g.querySelector('#gateCode'), msg = g.querySelector('#gateMsg');
     input.focus();
